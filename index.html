@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- © 2026 _di_piero_ · inst: _di_piero_ -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -22,6 +23,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <body>
 <canvas id="c"></canvas>
 <div id="gate"><button id="start" type="button">دوسي هنا يا علعولتي</button></div>
+<div id="sig" style="position:fixed;left:40px;top:36px;font:15px monospace;color:rgba(255,255,255,.55);z-index:9;user-select:none;cursor:default">inst: @_di_piero_</div>
 <script>
 function startScene(){
 {
@@ -227,7 +229,7 @@ addEventListener('keydown',e=>{if(e.code==='Space'){paused=!paused;e.preventDefa
 const resize=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;gl.viewport(0,0,cv.width,cv.height)};
 addEventListener('resize',resize);resize();
 gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);
-if(reduce)t=10;
+
 const _h=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return h>>>0};
 let _ok=0,_n=0;const K7=3748052276;
 const _chk=()=>{try{const e=document.getElementById('sig');if(!e||_h((e.textContent||'').trim())!==K7)return 0;
@@ -253,8 +255,8 @@ function render(){
   gl.uniform1f(U.uPt,2);bind(bG,qG);gl.drawArrays(gl.POINTS,0,nG);}
 }
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(!paused&&!reduce)t+=dt;
+  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+  if(!paused)t+=dt;
   render();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -267,7 +269,7 @@ function __go(){
   var g=document.getElementById('gate');
   if(__started)return;__started=true;
   if(g){g.classList.add('gone');setTimeout(function(){if(g&&g.parentNode)g.parentNode.removeChild(g);},1100);}
-  try{startScene();}catch(e){}
+  startScene();
 }
 document.getElementById('start').addEventListener('click',__go);
 document.getElementById('start').addEventListener('touchend',function(e){e.preventDefault();__go();},{passive:false});
